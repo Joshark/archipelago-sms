@@ -610,7 +610,8 @@ class SmsContext(SuperContext):
             if self.has_item(sms_ticket.item_name):
                 self.open_stage(self.tickets[ticket_id])
 
-        self.receive_blue_coin()
+        if self.blue_coin_sanity == 1:
+            self.receive_blue_coin()
         self.receive_shine_sprite()
         return
 
