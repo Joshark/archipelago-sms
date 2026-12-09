@@ -328,10 +328,10 @@ class SmsContext(SuperContext):
 
     def check_mario_status(self):
         if (self.slot is None or not dme.is_hooked() or 
-            self.dolphin_status == CONNECTION_CONNECTED_STATUS):
+            self.dolphin_status != CONNECTION_CONNECTED_STATUS):
             return 0
 
-        if not self.curr_stage or self.curr_stage == 15:
+        if not self.curr_stage is None or self.curr_stage == 15:
             return 0
 
         mario_dir_ptr: int = dme.read_word(GP_MARIO_DIRECTOR)
@@ -516,7 +516,7 @@ class SmsContext(SuperContext):
 
         mario_dir_state: int = dme.read_byte(mario_dir_ptr + MARIO_DIR_STATE_OFFSET)
         # Check to see if Mario is dying
-        if game_state == 7:
+        if mario_dir_state == 7:
             if self.death_handled:
                 return
 
@@ -532,7 +532,7 @@ class SmsContext(SuperContext):
                 logger.info(f"Sent DeathLink: Mario died")
 
         # Allows for death links to be sent once respawned
-        elif game_state == 4:
+        elif mario_dir_state == 4:
             self.death_handled = False
 
             if self.has_receive_death and (time.time() - self.recv_death_time) > 10:
