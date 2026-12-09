@@ -346,6 +346,12 @@ class SmsContext(SuperContext):
         if dme.read_byte(mario_dir_ptr + MARIO_DIR_GAME_MODE_OFFSET) != 0:
             return 0
 
+        # Don't receive DL if these flags are set (Transitioning, Shine Get, demo)
+        director_flags: int = int.from_bytes(dme.read_bytes(mario_dir_ptr + 
+            MARIO_DIR_FLAGS_OFFSET, 2), "big")
+        if director_flags & 0x03EF:
+            return 0
+
         # If mario is dying
         mario_ptr: int = dme.read_word(ORIG_MARIO_PTR)
         if mario_ptr == 0 or dme.read_word(mario_ptr + MARIO_FLAG_OFFSET) & 0x400:
@@ -510,7 +516,7 @@ class SmsContext(SuperContext):
 
     async def check_death(self):
         """Check if Mario died by checking if in the 'Mario is dying' game mode, then send DeathLink."""
-        mario_dir_ptr: int = self.check_mario_status()
+        mario_dir_ptr: int = dme.read_word(GP_MARIO_DIRECTOR)
         if mario_dir_ptr == 0:
             return
 
