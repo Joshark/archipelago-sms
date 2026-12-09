@@ -380,7 +380,7 @@ class SmsContext(SuperContext):
     def kill_mario(self, mario_dir_ptr: int):
         """Uses the same logic as Gecko code death trigger"""
         flags_addr: int  = mario_dir_ptr + MARIO_DIR_FLAGS_OFFSET
-        director_flags: int = int.from_bytes(dme.read_bytes(flags_addr, 2))
+        director_flags: int = int.from_bytes(dme.read_bytes(flags_addr, 2), "big")
         dme.write_bytes(flags_addr, (director_flags | 0x20).to_bytes(2, "big"))
         return
 
