@@ -314,7 +314,7 @@ class SmsContext(SuperContext):
             dme.write_byte(ARB_FLUDD_APPLIED, 0x0)
 
     def apply_deathlink_queue(self) -> bool:
-        self.pending_deathlinks == 0 or self.has_receive_death:
+        if self.pending_deathlinks == 0 or self.has_receive_death:
             return False
 
         mario_dir_ptr: int = self.check_mario_status()
