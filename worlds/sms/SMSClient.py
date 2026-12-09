@@ -331,7 +331,7 @@ class SmsContext(SuperContext):
             self.dolphin_status != CONNECTION_CONNECTED_STATUS):
             return 0
 
-        if not self.curr_stage is None or self.curr_stage == 15:
+        if self.curr_stage is None or self.curr_stage == 15:
             return 0
 
         mario_dir_ptr: int = dme.read_word(GP_MARIO_DIRECTOR)
