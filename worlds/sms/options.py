@@ -6,6 +6,7 @@ from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle, Star
 class LevelAccess(Choice):
     """If on "vanilla", the main levels are accessed in the way they are in the base game (e.g. Ricco Harbor is accessible after collecting 3 Shine Sprites).
     If on "tickets", each level has a ticket item that must be acquired to access the level.
+    Ticket mode will automatically skip the airstrip shine / cutscenes.
     To reduce generation failures in testing, you'll automatically receive one free ticket at the start."""
     display_name = "Level Access"
     option_vanilla = 0
